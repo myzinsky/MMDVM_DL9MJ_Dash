@@ -19,10 +19,8 @@ Bullseye's default Python 3.9 is too old; install a compatible interpreter separ
 
 ## Installation
 
-Replace `REPOSITORY_URL` with this repository's URL:
-
 ```sh
-sudo git clone REPOSITORY_URL /opt/MMDVM_DL9MJ_Dash
+sudo git clone https://github.com/myzinsky/MMDVM_DL9MJ_Dash.git /opt/MMDVM_DL9MJ_Dash
 sudo chown -R mmdvm:mmdvm /opt/MMDVM_DL9MJ_Dash
 ```
 
@@ -65,7 +63,7 @@ sudo systemctl stop mmdvm-dashboard.service
 As **`mmdvm`**, update the checkout and dependencies using the same interpreter:
 
 ```sh
-cd /opt/MMDVM-MQTT-Dashboard
+cd /opt/MMDVM_DL9MJ_Dash
 git pull --ff-only
 uv sync --locked --no-dev --python /usr/bin/python3.11
 ```

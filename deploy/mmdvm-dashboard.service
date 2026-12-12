@@ -7,11 +7,11 @@ Wants=mosquitto.service
 Type=simple
 User=mmdvm
 Group=mmdvm
-WorkingDirectory=/opt/MMDVM-MQTT-Dashboard
+WorkingDirectory=/opt/MMDVM_DL9MJ_Dash
 Environment=PYTHONUNBUFFERED=1
 Environment=PYTHONDONTWRITEBYTECODE=1
 EnvironmentFile=-/etc/mmdvm-dashboard.env
-ExecStart=/opt/MMDVM-MQTT-Dashboard/.venv/bin/python -m mmdvm_dl9mj_dash
+ExecStart=/opt/MMDVM_DL9MJ_Dash/.venv/bin/python -m mmdvm_dl9mj_dash
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true
