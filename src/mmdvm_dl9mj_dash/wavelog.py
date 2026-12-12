@@ -146,7 +146,8 @@ class Wavelog:
                 raise ValueError
             return json.loads(raw)
         except HTTPError as exc:
-            exc.close()
+            if exc.fp is not None:
+                exc.close()
             if exc.code in (401, 403):
                 message = "Wavelog denied access. Check the API key, write permission and station profile."
             elif 300 <= exc.code < 400:

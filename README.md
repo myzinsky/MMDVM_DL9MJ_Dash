@@ -48,6 +48,7 @@ Settings live in `/etc/mmdvm-dashboard.env`; see the [example](deploy/dashboard.
 MQTT defaults to `127.0.0.1:1883`; keep the broker bound to localhost.
 The dashboard runs as `mmdvm` and does not change or restart existing MMDVM services.
 Last Heard is stored in RAM and cleared when the dashboard restarts.
+The table shows the latest 15 transmissions matching the selected filters.
 
 ## Wavelog (optional)
 

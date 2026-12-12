@@ -22,12 +22,6 @@
     <span id="mqtt-status" class="badge">MQTT · Unknown</span><span id="bm-status" class="badge">BrandMeister · Unknown</span>
     <span class="legend"><i class="dot rf"></i>RF received <i class="dot network"></i>Network received</span>
   </section>
-  <section class="card history">
-    <div class="section-heading history-heading"><div><h2>Last heard <span id="history-count" class="count">0</span></h2><p class="muted subtitle">Completed transmissions · since dashboard started</p></div>
-      <div class="filters"><label>Origin<select id="origin-filter"><option value="">All origins</option><option value="rf">RF / Local heard</option><option value="network">Network</option></select></label><label>Timeslot<select id="slot-filter"><option value="">Both slots</option><option value="1">TS1</option><option value="2">TS2</option></select></label></div>
-    </div>
-    <div class="table-scroll"><table><thead><tr><th>Local time</th><th>Callsign</th><th>DMR ID</th><th>Slot</th><th>Destination</th><th>Origin</th><th>Duration</th><th>BER</th><th>RSSI</th><th>Result</th></tr></thead><tbody id="history-body"><tr><td colspan="10" class="empty">No transmissions heard yet.</td></tr></tbody></table></div>
-  </section>
   <section class="slots" aria-label="Live DMR activity">
     {% for n in (1, 2) %}
     <article class="slot card" id="slot-{{ n }}" data-status="unknown">
@@ -38,6 +32,12 @@
       <p class="slot-note muted">A status event is needed to confirm idle.</p>
     </article>
     {% endfor %}
+  </section>
+  <section class="card history">
+    <div class="section-heading history-heading"><div><h2>Last heard <span id="history-count" class="count">0</span></h2><p class="muted subtitle">Latest 15 completed transmissions</p></div>
+      <div class="filters"><label>Origin<select id="origin-filter"><option value="">All origins</option><option value="rf">RF / Local heard</option><option value="network">Network</option></select></label><label>Timeslot<select id="slot-filter"><option value="">Both slots</option><option value="1">TS1</option><option value="2">TS2</option></select></label></div>
+    </div>
+    <div class="table-scroll"><table><thead><tr><th>Local time</th><th>Callsign</th><th>DMR ID</th><th>Slot</th><th>Destination</th><th>Origin</th><th>Duration</th><th>BER</th><th>RSSI</th><th>Result</th></tr></thead><tbody id="history-body"><tr><td colspan="10" class="empty">No transmissions heard yet.</td></tr></tbody></table></div>
   </section>
   <section class="overview" aria-label="System overview">
     <article class="card"><div class="section-heading"><h2>Hotspot</h2><span class="muted">From MQTT</span></div><dl class="system-grid" id="system-info"></dl></article>

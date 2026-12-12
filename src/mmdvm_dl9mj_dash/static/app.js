@@ -1,6 +1,7 @@
 "use strict";
 const $ = (selector) => document.querySelector(selector);
 const unknown = "—";
+const historyLimit = 15;
 const shown = (value) => value === null || value === undefined || value === "" ? unknown : String(value);
 const title = (value) => value ? value[0].toUpperCase() + value.slice(1).replaceAll("_", " ") : "Unknown";
 const numeric = (value, digits, unit = "") => Number.isFinite(value) ? value.toFixed(digits) + unit : unknown;
@@ -220,8 +221,9 @@ function renderHistory() {
   const key = `${state.history.map((call) => `${call.id}:${call.result}`).join(",")}|${origin}|${slot}|${state.system.callsign}`;
   if (key === historyKey) return;
   historyKey = key;
-  const calls = state.history.filter((call) => (!origin || call.origin === origin) && (!slot || String(call.slot) === slot));
-  $("#history-count").textContent = `${calls.length} / ${state.history.length}`;
+  const matching = state.history.filter((call) => (!origin || call.origin === origin) && (!slot || String(call.slot) === slot));
+  const calls = matching.slice(0, historyLimit);
+  $("#history-count").textContent = `${calls.length} / ${matching.length}`;
   const rows = document.createDocumentFragment();
   for (const call of calls) {
     const row = document.createElement("tr");
