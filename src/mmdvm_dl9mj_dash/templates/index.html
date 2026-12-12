@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
+  <meta name="csrf-token" content="{{ csrf }}">
   <title>MMDVM Dashboard</title>
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
-<body>
+<body data-wavelog-enabled="{{ 'true' if wavelog_enabled else 'false' }}">
 <main>
   <header>
     <div><p class="eyebrow">MMDVM · MQTT MONITOR</p><h1><span id="callsign">Dashboard</span><span class="muted" id="hotspot-id"></span></h1></div>
@@ -43,7 +44,30 @@
     <article class="card"><div class="section-heading"><h2>System</h2><span id="cpu-summary" class="muted">Waiting for telemetry</span></div><div id="processes" class="processes"></div><div id="networks" class="networks muted"></div></article>
   </section>
   <details class="card logs" id="logs-panel" hidden><summary>Live logs <span class="muted">Debug and sensitive messages omitted</span></summary><div class="filters log-filters"><label>Component<select id="component-filter"><option value="">All components</option><option value="host">MMDVM-Host</option><option value="gateway">DMRGateway</option><option value="info">MMDVM-Info</option><option value="display">MMDVM-Display</option></select></label><label>Severity<select id="severity-filter"><option value="">All severities</option><option value="M">Message</option><option value="I">Info</option><option value="W">Warning</option><option value="E">Error</option><option value="F">Fatal</option></select></label></div><div id="log-lines" class="log-lines"></div></details>
-  <footer><span>Read-only monitoring · No hotspot controls</span><span id="updated">Waiting for data</span></footer>
+  <footer><span>Hotspot monitoring{% if wavelog_enabled %} · Click a callsign to log a QSO{% endif %}</span><span id="updated">Waiting for data</span></footer>
 </main>
+<dialog id="qso-dialog" aria-labelledby="qso-title">
+  <form id="qso-form">
+    <div class="section-heading"><h2 id="qso-title">Log DMR QSO to Wavelog</h2><button type="button" id="qso-close" aria-label="Close QSO dialog">Close</button></div>
+    <p class="muted subtitle">Review the full QSO times. Hearing a transmission alone is not a two-way contact.</p>
+    <div class="qso-grid">
+      <label>Callsign<input id="qso-callsign" name="callsign" maxlength="32" required autocomplete="off" autocapitalize="characters"></label>
+      <label>Station profile<select id="qso-station" name="station_id" required><option value="">Loading stations…</option></select></label>
+      <label>Start (UTC)<input id="qso-start" name="time_on" type="datetime-local" step="1" required></label>
+      <label>End (UTC)<input id="qso-end" name="time_off" type="datetime-local" step="1" required></label>
+      <label>Radio TX (MHz)<input id="qso-tx" name="tx_frequency" type="number" step="0.000001" min="0.001" required></label>
+      <label>Radio RX (MHz)<input id="qso-rx" name="rx_frequency" type="number" step="0.000001" min="0.001" required></label>
+      <label>Mode<input value="DMR" readonly aria-label="Mode DMR"></label>
+      <label>Path<select id="qso-path" name="prop_mode"><option value="INTERNET">Internet / linked hotspot</option><option value="RPT">RF repeater</option><option value="LOS">Direct RF</option><option value="">Unspecified</option></select></label>
+      <label>Report sent (optional)<input id="qso-sent" name="rst_sent" maxlength="2" pattern="[1-5][1-9]" placeholder="e.g. 59"></label>
+      <label>Report received (optional)<input id="qso-received" name="rst_rcvd" maxlength="2" pattern="[1-5][1-9]" placeholder="e.g. 59"></label>
+      <label class="wide">Comment<textarea id="qso-comment" name="comment" rows="3" maxlength="1000"></textarea></label>
+    </div>
+    <p class="muted subtitle">TX/RX are your radio's frequencies, opposite the hotspot's. BER and RSSI are not exchanged reports.</p>
+    <label class="qso-confirm"><input id="qso-confirm" name="confirmed" type="checkbox" required> I completed a two-way QSO with this station.</label>
+    <p id="qso-message" role="status" aria-live="polite"></p>
+    <div class="qso-actions"><button id="qso-save" type="submit">Save to Wavelog</button></div>
+  </form>
+</dialog>
 </body>
 </html>

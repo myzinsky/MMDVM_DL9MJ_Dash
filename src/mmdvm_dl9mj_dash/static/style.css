@@ -463,3 +463,101 @@ footer {
     font-size:16px;
   }
 }
+.callsign-button {
+  border:0;
+  padding:0;
+  border-radius:3px;
+  background:transparent;
+  color:var(--rf);
+  font:inherit;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.callsign-button:hover {
+  color:var(--text);
+}
+.slot[data-origin=network] .callsign-button {
+  color:var(--network);
+}
+dialog {
+  width:min(660px, calc(100% - 24px));
+  max-height:calc(100% - 32px);
+  overflow:auto;
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+dialog::backdrop {
+  background:#0009;
+}
+.qso-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin:20px 0;
+}
+.qso-grid label {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:12px;
+  color:var(--muted);
+  min-width:0;
+}
+.qso-grid input, .qso-grid select, .qso-grid textarea {
+  width:100%;
+  min-width:0;
+  padding:9px;
+  font:inherit;
+  font-size:14px;
+  color:var(--text);
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:8px;
+}
+.qso-grid .wide {
+  grid-column:1 / -1;
+}
+.qso-grid textarea {
+  resize:vertical;
+}
+.qso-confirm {
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  margin-top:18px;
+  font-size:13px;
+}
+.qso-confirm input {
+  margin-top:4px;
+}
+.qso-actions {
+  display:flex;
+  justify-content:flex-end;
+  margin-top:16px;
+}
+#qso-message {
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+#qso-message[data-status=error] {
+  color:var(--network);
+}
+#qso-message[data-status=success] {
+  color:var(--rf);
+}
+button:disabled {
+  opacity:.55;
+  cursor:default;
+}
+@media(max-width:560px) {
+  dialog {
+    padding:18px;
+  }
+  .qso-grid {
+    grid-template-columns:1fr;
+  }
+}

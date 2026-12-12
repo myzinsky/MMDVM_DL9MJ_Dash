@@ -1,7 +1,7 @@
 [project]
 name = "mmdvm-dl9mj-dash"
 version = "0.1.0"
-description = "A lightweight, read-only MQTT dashboard for the G4KLX MMDVM stack"
+description = "A lightweight MMDVM MQTT dashboard with optional Wavelog QSO logging"
 readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]

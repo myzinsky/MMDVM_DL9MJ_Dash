@@ -1,6 +1,6 @@
 # MMDVM MQTT Dashboard
 
-Read-only dashboard for the MQTT-based G4KLX stack on Raspberry Pi OS.
+Dashboard for the MQTT-based G4KLX stack on Raspberry Pi OS.
 Live Last Heard, TS1/TS2 activity, system status and dark/light themes.
 
 ![MMDVM MQTT Dashboard showing Last Heard](docs/screenshot.png)
@@ -48,6 +48,26 @@ Settings live in `/etc/mmdvm-dashboard.env`; see the [example](deploy/dashboard.
 MQTT defaults to `127.0.0.1:1883`; keep the broker bound to localhost.
 The dashboard runs as `mmdvm` and does not change or restart existing MMDVM services.
 Last Heard is stored in RAM and cleared when the dashboard restarts.
+
+## Wavelog (optional)
+
+Add your Wavelog base URL and a **read/write** API key to `/etc/mmdvm-dashboard.env`:
+
+```ini
+DASH_WAVELOG_URL=https://log.example.com
+DASH_WAVELOG_API_KEY=your-api-key
+# Optional fixed station profile; otherwise choose one in the dialog:
+# DASH_WAVELOG_STATION_ID=1
+```
+
+Restart `mmdvm-dashboard.service`, then click a callsign in Last Heard or a live slot.
+Review the station profile, UTC QSO times and your radio's TX/RX frequencies, and confirm
+the two-way contact before saving. Numeric DMR IDs and your own callsign are not log links.
+DMR is exported as `DIGITALVOICE` / `DMR`, with the band and selected path. The comment
+includes TS, TG/private destination and DMR ID. Reports are optional; BER/RSSI are not reports.
+The API key stays on the server. No QSO is submitted in demo mode.
+When enabled, anyone with access to the dashboard can submit QSOs.
+See the [Wavelog API](https://docs.wavelog.org/developer/api/).
 
 ## Updates
 
