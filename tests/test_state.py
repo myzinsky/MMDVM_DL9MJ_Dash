@@ -3,7 +3,25 @@ import json
 
 import pytest
 
-from mmdvm_dl9mj_dash.state import number
+from mmdvm_dl9mj_dash.state import number, timestamp
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:00Z",
+        "2024-01-01T00:00:00+00:00",
+        "2024-01-01T02:00:00+02:00",
+    ],
+)
+def test_mqtt_timestamp_preserves_utc_event_time(value):
+    assert timestamp(value, fallback=0) == 1704067200
+
+
+@pytest.mark.parametrize("value", [None, "invalid", "2024-01-01T00:00:00"])
+def test_missing_invalid_or_naive_timestamp_uses_fallback(value):
+    assert timestamp(value, fallback=123) == 123
 
 
 def send(state, data, namespace="host", retained=False):

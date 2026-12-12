@@ -39,7 +39,8 @@ def integer(value, low=0, high=4294967295):
 def timestamp(value, fallback):
     if isinstance(value, str):
         try:
-            parsed = datetime.fromisoformat(value)
+            # Python 3.9 requires an explicit UTC offset instead of the MQTT suffix Z.
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
             if parsed.tzinfo is not None:
                 return parsed.timestamp()
         except (ValueError, OverflowError):

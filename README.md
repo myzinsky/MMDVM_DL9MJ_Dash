@@ -11,11 +11,9 @@ Live Last Heard, TS1/TS2 activity, system status and dark/light themes.
 
 ## Requirements
 
-- Raspberry Pi OS with **Python 3.11+**, Git and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+- Raspberry Pi OS with **Python 3.9+**, Git and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 - Existing `mmdvm` user with access to uv and the Python interpreter.
 - Running Mosquitto, MMDVM-Host, DMRGateway, MMDVM-Info and MMDVM-Display.
-
-Bullseye's default Python 3.9 is too old; install a compatible interpreter separately.
 
 ## Installation
 
@@ -24,12 +22,11 @@ sudo git clone https://github.com/myzinsky/MMDVM_DL9MJ_Dash.git /opt/MMDVM_DL9MJ
 sudo chown -R mmdvm:mmdvm /opt/MMDVM_DL9MJ_Dash
 ```
 
-As **`mmdvm`**, install dependencies. Adjust the Python path to your installed
-Python 3.11+ interpreter:
+As **`mmdvm`**, install dependencies using the system Python:
 
 ```sh
 cd /opt/MMDVM_DL9MJ_Dash
-uv sync --locked --no-dev --python /usr/bin/python3.11
+uv sync --locked --no-dev --python /usr/bin/python3
 ```
 
 As an **administrator**, install the configuration and service. In the environment
@@ -65,7 +62,7 @@ As **`mmdvm`**, update the checkout and dependencies using the same interpreter:
 ```sh
 cd /opt/MMDVM_DL9MJ_Dash
 git pull --ff-only
-uv sync --locked --no-dev --python /usr/bin/python3.11
+uv sync --locked --no-dev --python /usr/bin/python3
 ```
 
 Then start it again as an administrator:
