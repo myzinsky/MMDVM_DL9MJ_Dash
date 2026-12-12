@@ -1,0 +1,17 @@
+[project]
+name = "mmdvm-dl9mj-dash"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Matthias Jung", email = "m.jung@uni-wuerzburg.de" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+mmdvm-dl9mj-dash = "mmdvm_dl9mj_dash:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
