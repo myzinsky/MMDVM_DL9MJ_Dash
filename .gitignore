@@ -8,3 +8,10 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local secrets and verification artifacts
+.env
+dashboard.env
+.pytest_cache/
+.ruff_cache/
+.artifacts/

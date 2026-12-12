@@ -1,0 +1,6 @@
+[
+  {"DMR": {"timestamp": "2026-10-28T12:00:00.000Z", "action": "start", "slot": 1, "source": "rf", "src_id": 1234567, "src_info": "TEST1", "dst_id": 9, "group": "yes"}},
+  {"BER": {"timestamp": "2026-10-28T12:00:01.000Z", "mode": "DMR", "slot": 1, "value": 0.4}},
+  {"RSSI": {"timestamp": "2026-10-28T12:00:01.000Z", "mode": "DMR", "slot": 1, "value": -75}},
+  {"DMR": {"timestamp": "2026-10-28T12:00:05.000Z", "action": "end", "slot": 1, "duration": 5.04, "ber": 0.3, "rssi": {"min": -80, "max": -70, "ave": -76}}}
+]

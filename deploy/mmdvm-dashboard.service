@@ -1,0 +1,24 @@
+[Unit]
+Description=MMDVM MQTT Dashboard (read-only monitoring)
+After=network.target mosquitto.service
+Wants=mosquitto.service
+
+[Service]
+Type=simple
+User=mmdvm
+Group=mmdvm
+WorkingDirectory=/opt/MMDVM-MQTT-Dashboard
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-/etc/mmdvm-dashboard.env
+ExecStart=/opt/MMDVM-MQTT-Dashboard/.venv/bin/python -m mmdvm_dl9mj_dash
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

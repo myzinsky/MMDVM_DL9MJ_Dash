@@ -1,0 +1,16 @@
+{
+  "MMDVM-Host": {
+    "General": {"Callsign": "TEST", "Id": "123456700", "Duplex": "1"},
+    "Modem": {"RXFrequency": "430000000", "TXFrequency": "439000000", "UARTPort": "/dev/example"},
+    "DMR": {"ColorCode": "1"},
+    "DMR Network": {"Slot1": "1", "Slot2": "1", "Password": "DO-NOT-EXPOSE-HOST"},
+    "MQTT": {"Username": "DO-NOT-EXPOSE-USER", "Password": "DO-NOT-EXPOSE-MQTT"}
+  },
+  "DMRGateway": {
+    "DMR Network 1": {"Enabled": "1", "Name": "BM", "Address": "master.example.invalid", "Password": "DO-NOT-EXPOSE-BM"},
+    "DMR Network 2": {"Enabled": "1", "Name": "Other", "Address": "other.invalid"}
+  },
+  "CPU": {"load": 0.44, "temperature": 56.92},
+  "Programs": [{"name": "MMDVM-Host", "pid": 101}, {"name": "DMRGateway", "pid": 102}, {"name": "MMDVM-Info", "pid": 103}, {"name": "MMDVM-Display", "pid": 104}],
+  "Addresses": [{"name": "eth0", "ipv4": "192.0.2.10", "ipv6": "fe80::123"}]
+}

@@ -1,17 +1,30 @@
 [project]
 name = "mmdvm-dl9mj-dash"
 version = "0.1.0"
-description = "Add your description here"
+description = "A lightweight, read-only MQTT dashboard for the G4KLX MMDVM stack"
 readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 authors = [
     { name = "Matthias Jung", email = "m.jung@uni-wuerzburg.de" }
 ]
-requires-python = ">=3.12"
-dependencies = []
+requires-python = ">=3.11"
+dependencies = ["flask>=3.1,<4", "paho-mqtt>=2.1,<3", "waitress>=3.0,<4"]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "ruff>=0.11"]
 
 [project.scripts]
 mmdvm-dl9mj-dash = "mmdvm_dl9mj_dash:main"
+mmdvm-dashboard = "mmdvm_dl9mj_dash:main"
 
 [build-system]
 requires = ["uv_build>=0.12.23,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
